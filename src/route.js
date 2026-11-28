@@ -6,7 +6,7 @@
 // at each fixed path and a 404.html copy of the app for artists' pages (see
 // vite.config.js).
 
-// "/" while developing, "/life-is-beautiful/" on GitHub Pages.
+// "/" (the site is served from the root of lifeisbeautifulrecords.com).
 const BASE = import.meta.env.BASE_URL
 
 // The path after the base, without slashes at either end.

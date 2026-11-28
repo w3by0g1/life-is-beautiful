@@ -131,11 +131,11 @@ function pagesForPaths() {
 // https://vite.dev/config/
 // `npm run dev:phone` serves over https on the local network (with a
 // self-signed certificate), which phones need before they'll share their tilt.
-export default defineConfig(({ command, mode }) => ({
+export default defineConfig(({ mode }) => ({
   // Absolute asset paths, so they load from any address (relative ones would
-  // be looked for under /artists/ on an artist's page). GitHub Pages serves the
-  // site under /<repo>/; on its own domain this would be '/'.
-  base: command === 'build' ? '/life-is-beautiful/' : '/',
+  // be looked for under /artists/ on an artist's page). The site is served from
+  // the root of its own domain (public/CNAME, lifeisbeautifulrecords.com).
+  base: '/',
   plugins: [
     react(),
     pagesForPaths(),
