@@ -68,10 +68,7 @@ export function ClearDrawing() {
     <Box padding={4}>
       <Stack gap={4} style={{maxWidth: 520}}>
         <Heading size={2}>Live drawing</Heading>
-        <Text muted>
-          Wipes everything drawn on the site&apos;s paper, for everyone. Anyone with the site open
-          sees their sheet go blank straight away.
-        </Text>
+        <Text muted>Clears all drawings</Text>
         {lastCleared !== null && (
           <Text size={1} muted>
             Last cleared {when(lastCleared)}
