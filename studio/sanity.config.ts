@@ -1,7 +1,9 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {TrashIcon} from '@sanity/icons/Trash'
 import {schemaTypes} from './schemaTypes'
+import {ClearDrawing} from './components/ClearDrawing'
 
 export default defineConfig({
   name: 'default',
@@ -40,6 +42,12 @@ export default defineConfig({
               .title('Settings')
               .id('settings')
               .child(S.document().schemaType('settings').documentId('settings').title('Settings')),
+            // A button that clears the site's live drawing for everyone.
+            S.listItem()
+              .title('Live drawing')
+              .id('live-drawing')
+              .icon(TrashIcon)
+              .child(S.component(ClearDrawing).id('live-drawing').title('Live drawing')),
             // Happenings, newest first.
             S.listItem()
               .title('Happenings')

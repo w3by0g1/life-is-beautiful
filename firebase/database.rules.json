@@ -22,10 +22,22 @@
         "$other": { ".validate": false }
       }
     },
-    // When the sheet was last cleared for everyone (server time). Only the
-    // project's owners can set it (the dev server does, with the Firebase
-    // CLI); every page wipes its sheet when it changes.
-    "clearedAt": { ".read": true, ".write": false },
+    // When the sheet was last cleared for everyone (server time); every page
+    // wipes its sheet when it changes. Set by the project's owners (the dev
+    // server, with the Firebase CLI) or by the Clear button in the Sanity
+    // Studio, which knows the clear key (admin/clearKey, unreadable here; the
+    // Studio keeps it in a private Sanity document). A clear stamps
+    // clears/<key> with the same server time in the same update, which only
+    // a writer who knows the key can do.
+    "clearedAt": {
+      ".read": true,
+      ".write": "newData.val() === now && newData.parent().child('clears').child(root.child('admin/clearKey').val()).val() === now"
+    },
+    "clears": {
+      "$key": {
+        ".write": "$key === root.child('admin/clearKey').val() && newData.val() === now"
+      }
+    },
     "$other": { ".read": false, ".write": false }
   }
 }
