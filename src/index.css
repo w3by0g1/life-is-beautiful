@@ -950,8 +950,9 @@ body {
 }
 
 /* A lone image or video: half the column wide, placed at one of five
-   positions across it. */
-.ap-media-single > * {
+   positions across it. (Doubled up, to win over the full width given to
+   every image and video in .ap-media above.) */
+.ap-media.ap-media-single > * {
   width: calc(50% - 8px);
 }
 
@@ -1787,7 +1788,7 @@ body {
     width: 100%;
   }
 
-  .ap-media-single > * {
+  .ap-media.ap-media-single > * {
     width: 100%;
     margin-left: 0;
   }
