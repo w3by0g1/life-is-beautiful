@@ -434,6 +434,8 @@ export function createInk() {
     hollowPhase: 0,
     streaks: [],
     rest: 0,
+    // Whether pointer movement has arrived since the last frame (see penUpdate).
+    moved: false,
     // Recent pointer positions (with the line width at each) that the stroke's
     // curve passes through, and whether the curve has already been drawn up to
     // the newest one (done early when the pen pauses).
@@ -1010,6 +1012,15 @@ export function createInk() {
   // sudden stop with no more pointer movement splatters; resting ink spreads
   // into a growing, darkening pool.
   const penUpdate = (dt, nowMs) => {
+    // Movement arrived since the last frame: the pen is moving, however long
+    // ago that movement is stamped. On a slow machine or browser (frames of
+    // 100 ms or more) the newest event is always "old" by the next frame, and
+    // reading that as a pause left a blot at every frame all along the line.
+    // Only a whole frame without movement counts as the pen stopping.
+    if (stroke.moved) {
+      stroke.moved = false
+      return
+    }
     const idle = nowMs - stroke.t
     // The pen has paused: bring the line all the way to it.
     if (idle > 30) drawTail()
@@ -1287,6 +1298,7 @@ export function createInk() {
         hollowPhase: Math.random() * 100,
         streaks,
         rest: 0,
+        moved: false,
         pts: [{ x, y, w: pen.widthSlow * 0.9 }],
         tailDrawn: true,
         tap: true,
@@ -1315,6 +1327,7 @@ export function createInk() {
       stroke.x = x
       stroke.y = y
       stroke.t = t
+      stroke.moved = true
       // Still a tap: nothing more until the pen has moved off it, when the nib
       // goes down where it touched.
       if (stroke.tap) {
